@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Christmas Wish</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 40%, #23483b, #091b17 75%);
+  color: #f8ebd1;
+  font-family: Georgia, serif;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.flake {
+  position: absolute;
+  top: -20px;
+  color: white;
+  opacity: .7;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+.wrap {
+  width: min(90%, 440px);
+  text-align: center;
+  z-index: 2;
+}
+
+.intro {
+  transition: .7s;
+}
+
+.intro h1 {
+  font-size: clamp(30px, 8vw, 48px);
+  font-weight: normal;
+  letter-spacing: 4px;
+  color: #f5d99b;
+}
+
+.intro p {
+  color: #d5c5a6;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+button {
+  margin-top: 25px;
+  padding: 13px 27px;
+  border: 1px solid #d6b66f;
+  background: #8a303c;
+  color: white;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  background: #a84b56;
+  transform: translateY(-3px);
+}
+
+.card {
+  display: none;
+  position: relative;
+  padding: 35px 25px;
+  border: 1px solid #c6a66c;
+  outline: 5px solid rgba(198,166,108,.13);
+  background:
+    linear-gradient(145deg, #f5ead4, #e9d7b8);
+  color: #324438;
+  box-shadow: 0 20px 70px #0008;
+  animation: reveal 1s ease forwards;
+}
+
+.card::before,
+.card::after {
+  content: "✦";
+  position: absolute;
+  color: #a88a51;
+  font-size: 20px;
+}
+
+.card::before {
+  top: 12px;
+  left: 15px;
+}
+
+.card::after {
+  bottom: 12px;
+  right: 15px;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card h2 {
+  font-size: 31px;
+  font-weight: normal;
+  color: #8a303c;
+}
+
+.card .ornament {
+  color: #b28c47;
+  font-size: 25px;
+}
+
+.card p {
+  line-height: 2;
+  font-size: 14px;
+}
+
+.card .signature {
+  margin-top: 25px;
+  color: #8a303c;
+  font-style: italic;
+}
+
+.card button {
+  background: #34513e;
+  border-color: #34513e;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media(max-width: 480px) {
+  .card { padding: 28px 18px; }
+  .card h2 { font-size: 25px; }
+  .card p { font-size: 13px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="snow" id="snow"></div>
+
+<main class="wrap">
+
+  <section class="intro" id="intro">
+    <div style="font-size:55px">🎄</div>
+    <h1>A LITTLE<br>CHRISTMAS WISH</h1>
+    <p>THERE IS SOMETHING FOR YOU</p>
+    <button id="open">OPEN YOUR CARD ✉</button>
+  </section>
+
+  <article class="card" id="card">
+    <div class="ornament">✧ ❄ ✧</div>
+    <h2>Merry Christmas!</h2>
+    <p>
+      ขอให้คริสต์มาสปีนี้<br>
+      เป็นช่วงเวลาที่เต็มไปด้วยรอยยิ้ม<br>
+      และความสุขนะ
+    </p>
+    <p>
+      ขอให้ทุกวันที่กำลังจะมาถึงใจดีกับเธอ<br>
+      ขอให้มีเรื่องดี ๆ เกิดขึ้นมากมาย<br>
+      และไม่ว่าจะเจออะไร<br>
+      ขอให้ผ่านมันไปได้อย่างดี
+    </p>
+    <p>
+      ขอบคุณที่เข้ามาเป็นหนึ่งใน<br>
+      เรื่องราวดี ๆ ของปีนี้นะ
+    </p>
+    <div class="ornament">❄ ✧ ❄</div>
+    <p class="signature">
+      With warm wishes,<br>
+      Someone who wishes you happiness.
+    </p>
+    <button id="again">READ AGAIN</button>
+  </article>
+
+</main>
+
+<script>
+const snow = document.getElementById('snow');
+
+for (let i = 0; i < 45; i++) {
+  const flake = document.createElement('span');
+  flake.className = 'flake';
+  flake.textContent = '❄';
+  flake.style.left = Math.random() * 100 + '%';
+  flake.style.fontSize = (8 + Math.random() * 12) + 'px';
+  flake.style.animationDuration = (5 + Math.random() * 9) + 's';
+  flake.style.animationDelay = (-Math.random() * 10) + 's';
+  snow.appendChild(flake);
+}
+
+const intro = document.getElementById('intro');
+const card = document.getElementById('card');
+
+document.getElementById('open').onclick = () => {
+  intro.classList.add('hidden');
+  card.style.display = 'block';
+};
+
+document.getElementById('again').onclick = () => {
+  card.style.display = 'none';
+  intro.classList.remove('hidden');
+};
+</script>
+
+</body>
+
+
+
+<script>
+let audioContext;
+let masterGain;
+let musicTimer;
+let musicPlaying = false;
+let noteIndex = 0;
+
+const melody = [
+  [261.63, 392.00, 523.25],
+  [293.66, 440.00, 587.33],
+  [349.23, 440.00, 523.25],
+  [261.63, 392.00, 493.88],
+  [293.66, 392.00, 587.33],
+  [349.23, 440.00, 523.25],
+  [392.00, 493.88, 587.33],
+  [261.63, 392.00, 523.25]
+];
+
+function playNote(frequency, duration = 2) {
+  if (!audioContext || !masterGain) return;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.value = frequency;
+
+  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.12,
+    audioContext.currentTime + 0.15
+  );
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001,
+    audioContext.currentTime + duration
+  );
+
+  oscillator.connect(gain);
+  gain.connect(masterGain);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + duration);
+}
+
+async function startMusic() {
+  if (!audioContext) {
+    audioContext = new (
+      window.AudioContext || window.webkitAudioContext
+    )();
+
+    masterGain = audioContext.createGain();
+    masterGain.gain.value = 0;
+    masterGain.connect(audioContext.destination);
+  }
+
+  await audioContext.resume();
+
+  if (musicPlaying) return;
+
+  musicPlaying = true;
+
+  masterGain.gain.cancelScheduledValues(audioContext.currentTime);
+  masterGain.gain.setTargetAtTime(
+    0.35,
+    audioContext.currentTime,
+    2
+  );
+
+  musicTimer = setInterval(() => {
+    const chord = melody[noteIndex % melody.length];
+
+    // เล่นคอร์ดเปียโนแบบนุ่มนวล
+    chord.forEach((frequency, index) => {
+      setTimeout(() => {
+        if (musicPlaying) playNote(frequency, 2.8);
+      }, index * 180);
+    });
+
+    // โน้ตเสียงสูงเพิ่มความรู้สึกอบอุ่น
+    setTimeout(() => {
+      if (musicPlaying) {
+        playNote(chord[2] * 2, 2);
+      }
+    }, 500);
+
+    noteIndex++;
+  }, 2300);
+}
+
+function stopMusic() {
+  if (!audioContext || !musicPlaying) return;
+
+  musicPlaying = false;
+  clearInterval(musicTimer);
+
+  masterGain.gain.setTargetAtTime(
+    0,
+    audioContext.currentTime,
+    0.5
+  );
+}
+
+const soundToggle = document.getElementById("soundToggle");
+
+soundToggle.addEventListener("click", async () => {
+  if (musicPlaying) {
+    stopMusic();
+    soundToggle.textContent = "🔇 เปิดเสียง";
+  } else {
+    await startMusic();
+    soundToggle.textContent = "🔊 ปิดเสียง";
+  }
+});
+</script>
+</html>
